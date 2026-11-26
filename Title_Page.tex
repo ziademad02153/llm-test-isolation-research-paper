@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Separating Test Synthesis from Implementation Inspection: An Empirical Factorial Study of Oracle Validity, Code Exposure, and Test Harness Scoping in LLM Testing} \par}
+    \vskip 1.5em
+    {\large \textbf{Title Page (Author Details and Declarations)}}
+\end{center}
+
+\vspace{1.5em}
+
+\noindent\textbf{Author:} \\
+Ziad Emad Allam
+
+\vspace{0.8em}
+\noindent\textbf{Affiliation:} \\
+Business Information Systems, Higher Institute for Computers, Information and Management Technology, Tanta, Egypt
+
+\vspace{0.8em}
+\noindent\textbf{ORCID:} \\
+\url{https://orcid.org/0009-0008-4323-791X} (0009-0008-4323-791X)
+
+\vspace{0.8em}
+\noindent\textbf{Corresponding Author:} \\
+Ziad Emad Allam \\
+Email: \texttt{z.e.ziad@xed.aucegypt.edu}
+
+\vspace{0.8em}
+\noindent\textbf{Postal Address:} \\
+El-Shemout Street, Benha, Qalyubia Governorate, Egypt, Postal Code: 13511.
+
+\vspace{1.5em}
+\hrule
+\vspace{1.5em}
+
+\section*{Abstract}
+\noindent\textbf{Purpose:} To investigate the empirical effects of implementation code exposure and model substitution on LLM unit test synthesis, and evaluate how execution harness scoping influences benchmark validity in software quality assurance. \\
+\textbf{Methods:} We conducted a $2 \times 2$ factorial experiment crossing code exposure (specification-only vs.\ code-visible) with model (\texttt{gpt-oss-120b} vs.\ \texttt{qwen3.8-27b}) across 15 algorithmic Python tasks with one seeded defect each (225 trials per condition, 900 evaluations, 2048-token budget). Suites were evaluated in an isolated sandbox under naive string concatenation and an AST-scoped clean harness isolating target functions. Cluster-level inference ($df=14$) employed paired $t$-tests, Wilcoxon tests, permutation tests, and cluster-robust logistic regression. \\
+\textbf{Results:} Under naive concatenation, code exposure appeared to degrade defect detection for \texttt{gpt-oss-120b} ($69.78\%$ to $52.89\%$), while \texttt{qwen3.8-27b} collapsed ($15.11\%$). AST analysis revealed that in 88 $T_1$ and 159 $T_3$ suites, models redefined the target function, causing execution shadowing. Under AST-scoped clean execution, this penalty was an artifact: for \texttt{gpt-oss-120b}, defect detection rose to $85.78\%$ ($+12.89$~pp vs.\ $T_0$, $p=0.0791$, $p_{\text{Holm}}=0.2374$; 8 tasks improved, 5 tied, 2 decreased). For \texttt{qwen3.8-27b}, exposure showed no detectable effect ($71.11\%$ vs.\ $70.67\%$). Under code exposure, \texttt{gpt-oss-120b} point detection exceeded \texttt{qwen3.8-27b} by $15.11$~pp ($p_{\text{uncorr}}=0.0214$, $p_{\text{Holm}}=0.0857$). \\
+\textbf{Conclusion:} The apparent code exposure penalty in our benchmark was an artifact of harness function shadowing. When properly scoped against benchmark implementations, code exposure did not degrade defect detection. Benchmark harnesses in software quality research must enforce strict execution scoping.
+
+\vspace{0.8em}
+\noindent\textbf{Keywords:} Software quality, Software testing, Automated unit test generation, Code exposure, Test oracle integrity, Test harness scoping, Empirical software engineering.
+
+\vspace{1.5em}
+\hrule
+\vspace{1.5em}
+
+\section*{Declarations}
+
+\noindent\textbf{Funding:} No funding was received for conducting this study. \\
+\textbf{Conflict of Interest / Competing Interests:} The author has no relevant financial or non-financial interests to disclose. \\
+\textbf{Ethics Approval / Consent:} Not applicable (no human participants or animal subjects were involved in this research). \\
+\textbf{Data and Code Availability:} All experimental artifacts, task manifests, raw evaluation records in JSONLines and CSV formats (for both the primary 2048-token experiment and the 512-token pilot study), and all reproduction scripts are provided in the accompanying replication package and supplementary materials, and will be permanently archived under a persistent Zenodo DOI upon acceptance. \\
+\textbf{Generative AI and AI-Assisted Technologies:} During the preparation of this work, the author utilized large language model assistants for drafting Python analysis scripts, verifying statistical calculations, and LaTeX layout formatting. All scripts, statistical outputs, and manuscript text were independently verified, audited, and edited by the author, who takes full responsibility for the content of the publication. \\
+\textbf{Author Contributions:} Z.E.A. conceived the study design, developed the benchmark tasks, conducted the empirical evaluations, performed the statistical analyses, and authored the manuscript.
+
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{url}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\begin{document}
+
+\textbf{Ziad Emad Allam} \\
+Business Information Systems \\
+Higher Institute for Computers, Information and Management Technology \\
+Tanta, Egypt \\
+Email: \texttt{z.e.ziad@xed.aucegypt.edu} \\
+ORCID: \url{https://orcid.org/0009-0008-4323-791X} \\
+Postal Address: El-Shemout Street, Benha, Qalyubia Governorate, Egypt (Postal Code: 13511)
+
+\vspace{1em}
+\today
+
+\vspace{0.5em}
+\textbf{Professor Rachel Harrison} \\
+Editor-in-Chief, \textit{Software Quality Journal} \\
+Springer Nature
+
+\vspace{1em}
+\textbf{Subject: Submission of Original Research Article (via Springer Nature Transfer Desk)}
+
+Dear Professor Harrison,
+
+I am pleased to submit our original empirical research article titled:
+
+\begin{center}
+\textbf{``Separating Test Synthesis from Implementation Inspection: An Empirical Factorial Study of Oracle Validity, Code Exposure, and Test Harness Scoping in LLM Testing''}
+\end{center}
+
+for consideration for publication in the \textit{Software Quality Journal}. This manuscript is submitted following a recommendation and transfer facilitate by the Springer Nature Transfer Desk.
+
+\textbf{Relevance to Software Quality Journal:} \\
+Our study directly aligns with the core aims and scope of the \textit{Software Quality Journal}, specifically in the areas of automated software quality assurance, test oracle integrity, and benchmark validation methodologies for artificial intelligence-driven testing tools. 
+
+Recent literature in automated test generation using Large Language Models (LLMs) has reported conflicting evidence regarding ``code-first degradation''---the apparent collapse of defect detection efficacy when generators are exposed to source implementations. In this work, we conduct a protocol-frozen $2 \times 2$ factorial experiment ($N = 900$ evaluations across 15 algorithmic tasks, 225 trials per arm under an unconstrained 2048-token budget) evaluating modern open-weight models (\texttt{gpt-oss-120b} and \texttt{qwen3.8-27b}).
+
+\textbf{Core Contribution to Software Quality Assurance:} \\
+Crucially, our investigation audits the test execution harness itself. We uncover that the apparent code-first penalty in naive benchmarking setups is a synthetic artifact caused by top-level function redefinition shadowing (accounting for 87\% of reference execution failures in our primary baseline). When evaluated under an AST-scoped clean execution harness that enforces strict lexical isolation, the apparent penalty vanishes and reverses to a positive point estimate ($+12.89$ percentage points, $72.89\%$ to $85.78\%$). We provide concrete architectural guidelines for designing robust, distortion-free execution harnesses for software quality benchmarks.
+
+\textbf{Compliance and Formatting Disclosures:}
+\begin{enumerate}
+    \item \textbf{Double-Anonymous Peer Review:} In strict compliance with the \textit{Software Quality Journal}'s double-blind policy, the main manuscript has been completely anonymized (all author identities, affiliations, and institutional references removed). All author credentials, contact details, and institutional disclosures are provided exclusively in the separate Title Page.
+    \item \textbf{Originality:} This manuscript represents original work, has not been published previously, and is not currently under consideration for publication elsewhere.
+    \item \textbf{Data and Artifact Availability:} To support turnkey independent reproduction, all raw JSONLines records, CSV datasets, task manifests, and AST-scoping scripts are packaged in an accompanying replication bundle and will be archived with a persistent DOI upon acceptance.
+    \item \textbf{Funding and Competing Interests:} The author reports no funding and no competing financial or non-financial interests.
+\end{enumerate}
+
+\textbf{Suggested Independent Reviewers (Software Testing \& Quality):}
+\begin{itemize}
+    \item \textbf{Prof.\ Gordon Fraser}, University of Passau, Germany (\texttt{gordon.fraser@uni-passau.de}) -- Expert in automated unit test generation and test oracle evaluation.
+    \item \textbf{Prof.\ Shin Yoo}, Korea Advanced Institute of Science and Technology (KAIST), South Korea (\texttt{shin.yoo@kaist.ac.kr}) -- Leading researcher in search-based software testing and LLM testing benchmarks.
+    \item \textbf{Prof.\ René Just}, University of Washington, USA (\texttt{rjust@cs.washington.edu}) -- Authority on defect detection, mutation testing, and benchmark infrastructure.
+\end{itemize}
+
+Thank you for your time, consideration, and stewardship of this manuscript.
+
+Sincerely,
+
+\vspace{0.5em}
+\textbf{Ziad Emad Allam} \\
+Business Information Systems \\
+Higher Institute for Computers, Information and Management Technology, Tanta, Egypt \\
+Corresponding Author: \texttt{z.e.ziad@xed.aucegypt.edu}
+
+\end{document}
